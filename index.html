@@ -3,9 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Presentation</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --page-bg: #111;
+            --panel-bg: #1b1b1b;
+            --gap: clamp(1rem, 3vw, 3rem);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: grid;
+            place-items: center;
+            min-width: 320px;
+            background: var(--page-bg);
+            font-family: system-ui, sans-serif;
+        }
+
+        .stage {
+            display: grid;
+            grid-template-columns: minmax(180px, 30vw) minmax(0, 1fr);
+            gap: var(--gap);
+            width: min(100%, 1600px);
+            height: 100%;
+            padding: var(--gap);
+        }
+
+        .video-panel,
+        .slides-panel {
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+            border-radius: 1rem;
+            background: var(--panel-bg);
+        }
+
+        .video-panel {
+            display: grid;
+            place-items: center;
+        }
+
+        .video-panel video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slides-panel iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (max-width: 700px) {
+            .stage {
+                grid-template-columns: 1fr;
+                grid-template-rows: minmax(220px, 42vh) minmax(0, 1fr);
+            }
+        }
+    </style>
 </head>
 <body>
-    <a href="https://docs.google.com/presentation/d/e/2PACX-1vSfk5GBysWScdpgGiW53816H0jrvHtLu5rA_ol32yK4a6GnACcK1rRhRNPDG_Fa5Q/pub?start=false&loop=false&delayms=3000">Visit the presentation</a>
+    <main class="stage">
+        <section class="video-panel" aria-label="Looping video">
+            <video autoplay loop muted playsinline>
+                <source src="resources/brainrot.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+            </video>
+        </section>
+
+        <section class="slides-panel" aria-label="Google Slides presentation">
+            <iframe src="https://docs.google.com/presentation/d/e/2PACX-1vSfk5GBysWScdpgGiW53816H0jrvHtLu5rA_ol32yK4a6GnACcK1rRhRNPDG_Fa5Q/pubembed?start=false&loop=false&delayms=3000" frameborder="0" width="960" height="569" allowfullscreen="true"></iframe>
+        </section>
+    </main>
 </body>
 </html>
